@@ -2,11 +2,13 @@ import { HStack, Image, Spinner, Link } from "@chakra-ui/react";
 import useGenres, { Genre } from "../hooks/useGenres";
 import getCroppedImageUrl from "@/services/image-url";
 
+
 interface Props {
   onSelectGenre: (genre: Genre) => void;
+  selectedGenre: Genre | null;
 }
 
-const GenreList = ({ onSelectGenre }: Props) => {
+const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
   const { data, isLoading, error } = useGenres();
 
   if (isLoading) return <Spinner />;
@@ -26,8 +28,11 @@ const GenreList = ({ onSelectGenre }: Props) => {
             <Link
               href={`#${genre.id}`}
               fontSize="lg"
+              fontWeight={selectedGenre?.id === genre.id ? "bold" : "normal"}
+              color={selectedGenre?.id === genre.id ? "blue.400" : "inherit"}
               _hover={{ textDecoration: "underline" }}
               onClick={(e) => {
+                e.preventDefault();
                 onSelectGenre(genre);
               }}
             >
