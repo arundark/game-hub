@@ -4,6 +4,7 @@ import { useColorModeValue } from "./ui/color-mode";
 import React from "react";
 import PlatformIconList from "./PlatformIconList";
 import CriticScore from "./CriticScore";
+import getCroppedImageUrl from "@/services/image-url";
 
 type Props = {
   game: Game;
@@ -13,7 +14,7 @@ const GameCard = ({ game }: Props) => {
   const cardBg = useColorModeValue(undefined, "gray.700");
   return (
     <Box borderWidth="1px" borderRadius="lg" overflow="hidden" bg={cardBg}>
-      <Image src={game.background_image} alt={game.name} />
+      <Image src={getCroppedImageUrl(game.background_image)} alt={game.name} />
       <Stack p={4}>
         <Heading size="md">{game.name}</Heading>
         <HStack justifyContent={"space-between"}>
