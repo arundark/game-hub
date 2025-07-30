@@ -1,5 +1,6 @@
 import { Game } from "@/hooks/useGames";
 import { Box, Stack, Heading, Image, HStack } from "@chakra-ui/react";
+import { useColorModeValue } from "./ui/color-mode";
 import React from "react";
 import PlatformIconList from "./PlatformIconList";
 import CriticScore from "./CriticScore";
@@ -9,8 +10,9 @@ type Props = {
 };
 
 const GameCard = ({ game }: Props) => {
+  const cardBg = useColorModeValue(undefined, "gray.700");
   return (
-    <Box borderWidth="1px" borderRadius="lg" overflow="hidden">
+    <Box borderWidth="1px" borderRadius="lg" overflow="hidden" bg={cardBg}>
       <Image src={game.background_image} alt={game.name} />
       <Stack p={4}>
         <Heading size="md">{game.name}</Heading>

@@ -33,8 +33,8 @@ const PlatformIconList = ({ platforms }: Props) => {
       {platforms.map((platform) => {
         const Icon = iconMap[platform.slug];
         return (
-          <Box key={platform.id} fontSize="lg" color="gray.600">
-            {Icon ? <Icon color="gray.500" /> : platform.name}
+          <Box key={platform.id} fontSize="lg" color="gray.400">
+            {Icon ? <Icon /> : platform.name}
           </Box>
         );
       })}
