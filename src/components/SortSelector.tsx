@@ -2,11 +2,22 @@ import { Button, Box, Text } from "@chakra-ui/react";
 import { BsChevronDown } from "react-icons/bs";
 import { useState } from "react";
 
-const SortSelector = () => {
+interface Props {
+  onSelectSortOrder: (sortOrder: string) => void;
+}
+
+const SortSelector = ({ onSelectSortOrder }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedSort, setSelectedSort] = useState("Relevance");
 
-  const sortOptions = ["Relevance", "Date added", "Name"];
+  const sortOrders = [
+    { value: "", label: "Relevance" },
+    { value: "-added", label: "Date added" },
+    { value: "name", label: "Name" },
+    { value: "-released", label: "Release date" },
+    { value: "-metacritic", label: "Popularity" },
+    { value: "-rating", label: "Average rating" },
+  ];
 
   return (
     <Box position="relative">
@@ -38,18 +49,19 @@ const SortSelector = () => {
             borderColor: "gray.600",
           }}
         >
-          {sortOptions.map((option, index) => (
+          {sortOrders.map((order, index) => (
             <Box
               key={index}
               p={3}
               cursor="pointer"
               _hover={{ bg: "gray.100", _dark: { bg: "gray.600" } }}
               onClick={() => {
-                setSelectedSort(option);
+                setSelectedSort(order.label);
                 setIsOpen(false);
+                onSelectSortOrder(order.value);
               }}
             >
-              <Text fontSize="sm">{option}</Text>
+              <Text fontSize="sm">{order.label}</Text>
             </Box>
           ))}
         </Box>
