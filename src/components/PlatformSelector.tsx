@@ -1,12 +1,16 @@
 import { Button, Box, Text } from "@chakra-ui/react";
 import { BsChevronDown } from "react-icons/bs";
 import { useState } from "react";
-import usePlatforms from "@/hooks/usePlatforms";
+import usePlatforms, { Platform } from "@/hooks/usePlatforms";
 
-const PlatformSelector = () => {
+interface Props {
+  onSelectPlatform: (platform: Platform) => void;
+  selectedPlatform?: Platform | null;
+}
+
+const PlatformSelector = ({ onSelectPlatform, selectedPlatform }: Props) => {
   const { data, error } = usePlatforms();
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedPlatform, setSelectedPlatform] = useState("Platform");
 
   if (error) return null;
 
@@ -19,7 +23,7 @@ const PlatformSelector = () => {
         alignItems="center"
         gap={2}
       >
-        {selectedPlatform}
+        {selectedPlatform?.name || "Platforms"}
         <BsChevronDown />
       </Button>
       {isOpen && (
@@ -47,7 +51,7 @@ const PlatformSelector = () => {
               cursor="pointer"
               _hover={{ bg: "gray.100", _dark: { bg: "gray.600" } }}
               onClick={() => {
-                setSelectedPlatform(platform.name);
+                onSelectPlatform(platform);
                 setIsOpen(false);
               }}
             >
