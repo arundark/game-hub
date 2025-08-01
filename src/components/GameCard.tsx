@@ -16,13 +16,13 @@ const GameCard = ({ game }: Props) => {
     <Box borderWidth="1px" borderRadius="lg" overflow="hidden" bg={cardBg}>
       <Image src={getCroppedImageUrl(game.background_image)} alt={game.name} />
       <Stack p={4}>
-        <Heading size="md">{game.name}</Heading>
         <HStack justifyContent={"space-between"}>
           <PlatformIconList
             platforms={game.parent_platforms.map((p) => p.platform)}
           />
           <CriticScore score={game.metacritic} />
         </HStack>
+        <Heading size="xl">{game.name}</Heading>
       </Stack>
     </Box>
   );
