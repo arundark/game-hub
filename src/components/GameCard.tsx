@@ -5,6 +5,7 @@ import React from "react";
 import PlatformIconList from "./PlatformIconList";
 import CriticScore from "./CriticScore";
 import getCroppedImageUrl from "@/services/image-url";
+import Emoji from "./Emoji";
 
 type Props = {
   game: Game;
@@ -22,7 +23,10 @@ const GameCard = ({ game }: Props) => {
           />
           <CriticScore score={game.metacritic} />
         </HStack>
-        <Heading size="xl">{game.name}</Heading>
+        <Heading size="xl">
+          {game.name}
+          <Emoji rating={game.rating_top} />
+        </Heading>
       </Stack>
     </Box>
   );
